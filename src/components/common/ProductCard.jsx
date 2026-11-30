@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { Heart, Star } from "lucide-react";
 
-export default function ProductCard({ product, isFavorite, onToggleFavorite }) {
+export default function ProductCards({
+  product,
+  isFavorite,
+  onToggleFavorite,
+}) {
   const [selectedColor, setSelectedColor] = useState(0);
 
   return (
-    <article className="group relative h-[280px] w-full min-w-0 sm:h-[279px] sm:w-[200px] lg:h-[327px] lg:w-[270px]  rounded-md bg-white p-2 sm:p-3 shadow-[0_2px_12px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_5px_18px_rgba(0,0,0,0.12)] mt-3 cursor-pointer">
+    <section className="group relative h-[327px] w-full max-w-[270px] rounded-[8px] bg-white p-3 shadow-[0_2px_12px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_5px_18px_rgba(0,0,0,0.12)] cursor-pointer">
       <button
         type="button"
         onClick={onToggleFavorite}
@@ -82,6 +86,6 @@ export default function ProductCard({ product, isFavorite, onToggleFavorite }) {
           </div>
         </div>
       </div>
-    </article>
+    </section>
   );
 }
