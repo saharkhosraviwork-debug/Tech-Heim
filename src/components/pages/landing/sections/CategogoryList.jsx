@@ -53,7 +53,7 @@ const categories = [
                 className="h-[60px] w-[60px] object-contain lg:h-[135px] lg:w-[135px]"
               />
   
-              <h2 className="text-center text-[12px] font-normal text-[#838383] lg:text-[16px]">
+              <h2 className="text-center text-[12px] font-normal text-blog lg:text-[16px]">
                 {category.title}
               </h2>
             </div>

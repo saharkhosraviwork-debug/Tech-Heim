@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+    scroll-behavior: smooth;
+  }
+  
 @layer base {
     * {
         margin: 0;
@@ -29,6 +33,12 @@
     --color-blog:#717171;
 
     --color-footer:#021736;
+
+    --color-account:#F9F9F9;
+
+    --color-input:#F6F6F6;
+
+    --color-comment:#EDEDED;
 
 
 }

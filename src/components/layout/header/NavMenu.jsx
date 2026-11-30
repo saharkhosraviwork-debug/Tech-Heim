@@ -133,6 +133,8 @@ export default function NavMenu() {
                 to={
                   item === "Home"
                     ? "/"
+                    : item === "Products"
+                    ? "/products"
                     : item === "Contact Us"
                     ? "/contact"
                     : "#"
@@ -159,8 +161,6 @@ export default function NavMenu() {
                   }`}
                 >
                   <div className="flex min-h-[400px] overflow-hidden rounded-[6px] bg-white shadow-[0_2px_12px_rgba(113,113,113,0.12)]">
-                    {/* دسته بندی ها  */}
-
                     <div className="w-[289px] border-r border-gray-300 py-3">
                       {categories.map((category, index) => {
                         const Icon = category.icon;
