@@ -8,11 +8,31 @@ export function CartProvider({ children }) {
     return savedCart ? JSON.parse(savedCart) : [];
   });
 
+  const [appliedDiscount, setAppliedDiscount] = useState(() => {
+    const savedDiscount = localStorage.getItem("appliedDiscount");
+    return savedDiscount ? JSON.parse(savedDiscount) : null;
+  });
+
   useEffect(() => {
     localStorage.setItem("cartItems", JSON.stringify(cartItems));
   }, [cartItems]);
 
-  // اضافه کردن محصول به سبد خرید
+  function applyDiscount(discount) {
+    setAppliedDiscount(discount);
+  }
+
+  function removeDiscount() {
+    setAppliedDiscount(null);
+  }
+
+  useEffect(() => {
+    if (appliedDiscount) {
+      localStorage.setItem("appliedDiscount", JSON.stringify(appliedDiscount));
+    } else {
+      localStorage.removeItem("appliedDiscount");
+    }
+  }, [appliedDiscount]);
+
   function addToCart(product) {
     setCartItems((prev) => {
       const exists = prev.find((item) => item.id === product.id);
@@ -36,7 +56,6 @@ export function CartProvider({ children }) {
     });
   }
 
-  // افزایش تعداد
   function increaseQuantity(id) {
     setCartItems((prev) =>
       prev.map((item) =>
@@ -45,7 +64,6 @@ export function CartProvider({ children }) {
     );
   }
 
-  // کاهش تعداد
   function decreaseQuantity(id) {
     setCartItems((prev) =>
       prev.map((item) =>
@@ -80,6 +98,10 @@ export function CartProvider({ children }) {
         removeFromCart,
         totalQuantity,
         grandTotal,
+
+        appliedDiscount,
+        applyDiscount,
+        removeDiscount,
       }}
     >
       {children}

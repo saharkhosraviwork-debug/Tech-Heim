@@ -21,7 +21,7 @@ export default function Modal({
           onClick={(e) => e.stopPropagation()}
           className={`
             relative h-dvh w-full overflow-y-auto bg-white p-5
-            md:top-12 md:h-auto md:max-h-[90vh] md:rounded-[8px]
+            md:top-10 md:h-auto md:max-h-[90vh] md:rounded-[8px]
             ${width}
           `}
         >

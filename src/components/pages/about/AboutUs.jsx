@@ -3,9 +3,6 @@ import Header from "../../layout/header/Header";
 
 export default function AboutUs() {
   return (
-    <>
-      <Header />
-
       <main className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="py-5">
           <Breadcrumb items={[{ label: "About Us" }]} />
@@ -67,6 +64,5 @@ export default function AboutUs() {
           </div>
         </section>
       </main>
-    </>
   );
 }

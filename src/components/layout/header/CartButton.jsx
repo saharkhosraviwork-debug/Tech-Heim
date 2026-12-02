@@ -34,7 +34,7 @@ export default function CartButton() {
     });
 
   return (
-    <div className="relative">
+    <div className="">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -43,7 +43,7 @@ export default function CartButton() {
         <img src="/icon/bag.svg" alt="Shopping cart" className="h-5 w-5" />
 
         {totalQuantity > 0 && (
-          <span className="absolute -right-2 -bottom-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-hover px-1 text-[12px] text-white">
+          <span className="absolute -right-2 -bottom-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-hover px-1 text-[12px] text-white">
             {totalQuantity}
           </span>
         )}
@@ -65,14 +65,14 @@ export default function CartButton() {
       {isOpen && (
         <div
           className="
-            fixed inset-0 z-50 flex h-vh w-full flex-col overflow-hidden bg-white
-            md:absolute md:inset-auto md:right-0 md:top-full md:mt-8
-            md:h-[580px] md:w-[420px] md:rounded-b-[8px]
-          "
+        fixed inset-0 z-50 flex h-dvh w-full flex-col overflow-hidden bg-white
+        md:absolute md:inset-auto md:right-0 md:top-full
+        md:h-[590px] md:w-[420px] md:rounded-b-[8px]
+      "
         >
-          <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 md:py-2">
+          <div className="flex items-center justify-between px-5 py-4 md:py-2">
             <h3 className="text-[17px] font-semibold text-black">
-              My Cart ({totalQuantity} items)
+              {totalQuantity} items
             </h3>
 
             <button

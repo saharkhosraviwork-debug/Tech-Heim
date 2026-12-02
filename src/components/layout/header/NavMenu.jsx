@@ -137,6 +137,8 @@ export default function NavMenu() {
                     ? "/products"
                     : item === "Contact Us"
                     ? "/contact"
+                    : item === "FAQ"
+                    ? "/faq"
                     : "#"
                 }
                 className="relative block py-2 text-[16px] text-black transition-all duration-300 hover:text-hover"
@@ -160,7 +162,7 @@ export default function NavMenu() {
                       : "invisible translate-y-2 opacity-0"
                   }`}
                 >
-                  <div className="flex min-h-[400px] overflow-hidden rounded-[6px] bg-white shadow-[0_2px_12px_rgba(113,113,113,0.12)]">
+                  <div className="flex min-h-[400px] overflow-hidden rounded-b-[8px] bg-white shadow-[0_2px_12px_rgba(113,113,113,0.12)]">
                     <div className="w-[289px] border-r border-gray-300 py-3">
                       {categories.map((category, index) => {
                         const Icon = category.icon;

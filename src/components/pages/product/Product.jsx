@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
-import Header from "../../layout/header/Header";
 import Breadcrumb from "../../common/Breadcrumb";
 import ProductCategories from "./ProductCategories";
 import ProductFilters from "./filters/ProductFilters";
@@ -19,8 +18,6 @@ export default function Products() {
 
   return (
     <div>
-      <Header />
-
       <div className="mt-7">
         <Breadcrumb items={[{ label: "Products" }]} />
       </div>

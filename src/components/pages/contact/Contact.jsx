@@ -1,6 +1,5 @@
 import { MapPinPlusInside, Mail, Phone } from "lucide-react";
 import Breadcrumb from "../../common/Breadcrumb";
-import Header from "../../layout/header/Header";
 
 const contactInfo = [
   {
@@ -28,9 +27,6 @@ const contactInfo = [
 
 export default function Contact() {
   return (
-    <>
-    <Header />
-
     <main className="mx-auto w-full  px-4 sm:px-6 lg:px-8">
       <div className="py-5">
         <Breadcrumb items={[{ label: "Contact Us" }]} />
@@ -111,6 +107,5 @@ export default function Contact() {
         </form>
       </section>
     </main>
-    </>
   );
 }

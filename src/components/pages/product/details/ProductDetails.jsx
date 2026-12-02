@@ -1,5 +1,4 @@
 import { useParams } from "react-router-dom";
-import Header from "../../../layout/header/Header";
 import { productsData } from "../productsData";
 import Breadcrumb from "../../../common/Breadcrumb";
 import ProductGallery from "./section/ProductGallery";
@@ -24,46 +23,41 @@ export default function ProductDetails() {
   }
 
   return (
-    <div>
-      <Header />
+    <div className="mx-auto max-w-[1200px] px-4 py-8 cursor-pointer">
+      <Breadcrumb
+        items={[
+          { label: "Products", to: "/products" },
+          {
+            label: product.category === "laptop" ? "Laptop" : product.category,
+          },
+        ]}
+      />
 
-      <div className="mx-auto max-w-[1200px] px-4 py-8 cursor-pointer">
-        <Breadcrumb
-          items={[
-            { label: "Products", to: "/products" },
-            {
-              label:
-                product.category === "laptop" ? "Laptop" : product.category,
-            },
-          ]}
+      <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-start">
+        <div className="w-full lg:w-[38%]">
+          <ProductGallery product={product} />
+        </div>
+
+        <div className="w-full lg:w-[30%]">
+          <ProductInfo product={product} />
+        </div>
+
+        <div className="w-full lg:w-[30%]">
+          <ProductPurchase product={product} />
+        </div>
+      </div>
+      <div>
+        <TechnicalDetails product={product} />
+      </div>
+      <div id="similar-products">
+        <SimilarProducts
+          product={product}
+          onAddToCart={(item) => addToCart(item)}
         />
+      </div>
 
-        <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-start">
-          <div className="w-full lg:w-[38%]">
-            <ProductGallery product={product} />
-          </div>
-
-          <div className="w-full lg:w-[30%]">
-            <ProductInfo product={product} />
-          </div>
-
-          <div className="w-full lg:w-[30%]">
-            <ProductPurchase product={product} />
-          </div>
-        </div>
-        <div>
-          <TechnicalDetails product={product} />
-        </div>
-        <div id="similar-products">
-          <SimilarProducts
-            product={product}
-            onAddToCart={(item) => addToCart(item)}
-          />
-        </div>
-
-        <div id="comments">
-          <Comments />
-        </div>
+      <div id="comments">
+        <Comments />
       </div>
     </div>
   );

@@ -1,7 +1,32 @@
-import { useEffect, useState } from "react";
-import { SquarePen, Eye, EyeOff, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { discountCodes } from "./Discounts";
+import { useCart } from "../../../../../context/CartContext";
 
 export default function Discounts() {
+  const [discountCode, setDiscountCode] = useState("");
+  const [message, setMessage] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
+  const { applyDiscount, removeDiscount } = useCart();
+
+  const handleApplyCode = () => {
+    const enteredCode = discountCode.trim().toUpperCase();
+
+    const foundCode = discountCodes.find((item) => item.code === enteredCode);
+
+    if (foundCode) {
+      applyDiscount(foundCode);
+
+      setMessage("Your discount code has been applied successfully!");
+      setIsSuccess(true);
+    } else {
+      removeDiscount();
+
+      setMessage("Invalid discount code. Please try again.");
+      setIsSuccess(false);
+    }
+  };
+
   return (
     <section>
       <div className="mb-6">
@@ -14,31 +39,42 @@ export default function Discounts() {
         </p>
       </div>
 
-      <div>
-        <div className="w-full max-w-[320px]">
-          <div className="flex items-center gap-2 rounded-[8px] bg-input px-4">
-            <input
-              type="text"
-              placeholder="label"
-              // value={user?.fullName || ""}
-              className="h-14 flex-1 text-[14px] text-gray-700 outline-none"
-            />
+      <div className="w-full max-w-[320px]">
+        <div className="flex items-center gap-2 rounded-[8px] bg-input px-4">
+          <input
+            type="text"
+            placeholder="Enter discount code"
+            value={discountCode}
+            onChange={(e) => {
+              setDiscountCode(e.target.value);
+              setMessage("");
+              removeDiscount();
+            }}
+            className="h-14 min-w-0 flex-1 text-[14px] text-gray-700 outline-none"
+          />
 
-            {/* <button
-              type="button"
-            //   onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? (
-                <Eye size={20} className="text-hover" />
-              ) : (
-                <EyeOff size={20} className="text-hover" />
-              )}
-            </button> */}
-          </div>
-          <div className="flex items-center gap-2 text-blog text-[14px] mt-2 cursor-pointer">
-            <h2>Where can I find the discount code ?</h2>
-            <ChevronDown size={22}/>
-          </div>
+          <button
+            type="button"
+            onClick={handleApplyCode}
+            className="cursor-pointer text-[14px] font-semibold text-hover"
+          >
+            Apply
+          </button>
+        </div>
+
+        {message && (
+          <p
+            className={`mt-2 text-[13px] ${
+              isSuccess ? "text-green-600" : "text-red-500"
+            }`}
+          >
+            {message}
+          </p>
+        )}
+
+        <div className="mt-4 flex cursor-pointer items-center gap-2 text-[14px] text-blog">
+          <h2>Where can I find the discount code?</h2>
+          <ChevronDown size={22} />
         </div>
       </div>
     </section>

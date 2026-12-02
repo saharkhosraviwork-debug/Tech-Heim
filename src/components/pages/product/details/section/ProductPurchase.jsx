@@ -1,6 +1,5 @@
-
 import { useState, useEffect } from "react";
-import { X, Check } from "lucide-react";
+import { X, Check, BadgePercent } from "lucide-react";
 import { useCart } from "../../../../../context/CartContext";
 
 export default function ProductPurchase({ product, onAddToCart, onBuyNow }) {
@@ -8,9 +7,7 @@ export default function ProductPurchase({ product, onAddToCart, onBuyNow }) {
   const [installmentPeriod, setInstallmentPeriod] = useState(3);
   const [showPayment, setShowPayment] = useState(false);
   const [showAdded, setShowAdded] = useState(false);
-
-  const { addToCart } = useCart();
-
+  const { addToCart, appliedDiscount } = useCart();
   const periods = [3, 6, 12, 18];
 
   const installmentPrice = product.price / installmentPeriod;
@@ -138,11 +135,24 @@ export default function ProductPurchase({ product, onAddToCart, onBuyNow }) {
     <>
       <section className="hidden w-full rounded-[8px] bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.07)] md:block">
         <div className="mb-5">
-          <h2 className="text-[22px] font-bold text-black">
-            ${product.price.toFixed(2)}
-          </h2>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-[22px] font-bold text-black">
+              ${product.price.toFixed(2)}
+            </h2>
 
-          <p className="mt-1 text-[14px] text-gray-400">
+            {appliedDiscount && (
+              <div className="flex items-center gap-1 px-2 py-1 text-button">
+                <BadgePercent size={20} />
+
+                <span className="text-[18px] font-semibold">
+                  {appliedDiscount.type === "percentage"
+                    ? `-${appliedDiscount.discount}%`
+                    : `-$${appliedDiscount.discount}`}
+                </span>
+              </div>
+            )}
+          </div>
+          <p className="mt-1 text-[14px] text-gray-400 line-through">
             Last Price ${product.originalPrice.toFixed(2)}
           </p>
         </div>

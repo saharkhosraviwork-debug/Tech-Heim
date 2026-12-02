@@ -45,7 +45,7 @@ const categories = [
           {categories.map((category) => (
             <div
               key={category.id}
-              className="flex h-[100px] w-[82px] shrink-0 flex-col items-center justify-center gap-2 rounded-[8px] bg-white shadow-[0_2px_12px_rgba(113,113,113,0.12)] lg:h-[196px] lg:w-[184px]"
+              className="flex h-[100px] w-[80px] shrink-0 flex-col items-center justify-center gap-2 rounded-[8px] bg-white shadow-[0_2px_12px_rgba(113,113,113,0.12)] lg:h-[196px] lg:w-[184px]"
             >
               <img
                 src={category.image}

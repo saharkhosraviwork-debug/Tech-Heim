@@ -9,7 +9,7 @@ export default function ProductCards({
   const [selectedColor, setSelectedColor] = useState(0);
 
   return (
-    <section className="group relative h-[327px] w-full max-w-[270px] rounded-[8px] bg-white p-3 shadow-[0_2px_12px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_5px_18px_rgba(0,0,0,0.12)] cursor-pointer">
+    <section className="group relative h-[270px] w-full min-w-0 max-w-none cursor-pointer rounded-[8px] bg-white p-2 shadow-[0_2px_12px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_5px_18px_rgba(0,0,0,0.12)] md:h-[327px] md:max-w-[260px] md:p-3">
       <button
         type="button"
         onClick={onToggleFavorite}
